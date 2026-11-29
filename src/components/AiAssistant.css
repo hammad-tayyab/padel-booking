@@ -1,0 +1,49 @@
+/* AiAssistant.css */
+
+.ai-assistant {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1.5px solid #bbf7d0;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.ai-assistant__header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.ai-assistant__icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.ai-assistant__title {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #166534;
+}
+
+.ai-assistant__subtitle {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #4b7a5a;
+  line-height: 1.4;
+}
+
+.ai-assistant__form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ai-assistant__form .input { flex: 1; }
+
+.ai-assistant__count {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: #6b7280;
+  text-align: right;
+}

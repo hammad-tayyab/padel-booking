@@ -1,0 +1,51 @@
+/* Toast.css */
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 360px;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.toast--success {
+  background: #22c55e;
+  color: #fff;
+}
+.toast--error {
+  background: #ef4444;
+  color: #fff;
+}
+
+.toast__icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.toast__text {
+  flex: 1;
+  line-height: 1.4;
+}
+.toast__close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0 0 0 0.25rem;
+  line-height: 1;
+}
+.toast__close:hover { color: #fff; }

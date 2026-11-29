@@ -1,0 +1,60 @@
+/* SlotPicker.css */
+
+.slot-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.5rem;
+}
+
+.slot {
+  padding: 0.55rem 0.5rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.slot--free {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+.slot--free:hover {
+  background: #dcfce7;
+  border-color: var(--accent);
+}
+
+.slot--selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.slot--taken {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #9ca3af;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.slot--past {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.slot-picker__hint {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.slot-picker__loading {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
