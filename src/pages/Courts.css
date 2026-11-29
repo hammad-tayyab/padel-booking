@@ -1,4 +1,4 @@
-/* Courts.css */
+/* Courts.css — Pro Stadium Command Center */
 
 .courts-stack {
   display: flex;
@@ -12,61 +12,89 @@
 }
 
 .booking-form {
-  padding: 1.5rem;
+  padding: 1.6rem;
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
+  gap: 1.45rem;
 }
 
-.court-pills {
+/* ── Pro Arena Court Cards ──────────────────────────────────────────────── */
+.court-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
 }
 
-.court-pill {
+.court-card {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.72rem 0.9rem;
-  border-radius: 11px;
-  border: 1.5px solid var(--grey-700);
-  background: rgba(13, 17, 16, 0.65);
-  color: var(--grey-300, #d1d5db);
-  font-family: var(--font-display);
-  font-size: 0.94rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.court-pill:hover {
-  border-color: var(--turf-light);
-  background: rgba(27, 58, 43, 0.45);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  padding: 0.9rem 1rem;
+  border-radius: 13px;
+  border: 1.5px solid rgba(109, 151, 115, 0.35);
+  background: linear-gradient(155deg, rgba(12, 59, 46, 0.55) 0%, rgba(8, 11, 10, 0.85) 100%);
   color: var(--grey-100);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
-.court-pill--active {
-  background: rgba(27, 58, 43, 0.85);
-  border-color: var(--accent-hover);
-  color: var(--accent-hover);
-  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.25), 0 6px 20px rgba(0, 0, 0, 0.35);
+.court-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--turf-sage);
 }
 
-.court-pill__dot {
+.court-card--active {
+  background: linear-gradient(155deg, rgba(12, 59, 46, 0.95) 0%, rgba(8, 25, 20, 0.95) 100%);
+  border-color: #FFBA00;
+  box-shadow: 0 0 0 1px rgba(255, 186, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.court-card__top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.court-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--grey-400);
+}
+
+.court-card--active .court-card__num {
+  color: #FFBA00;
+}
+
+.court-card__dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--grey-500);
-  transition: background 0.16s ease, box-shadow 0.16s ease;
 }
 
-.court-pill--active .court-pill__dot {
-  background: var(--accent-hover);
-  box-shadow: 0 0 8px var(--accent-hover);
+.court-card--active .court-card__dot {
+  background: #FFBA00;
+  box-shadow: 0 0 10px #FFBA00;
 }
 
+.court-card__name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.court-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--turf-sage);
+}
+
+/* ── Slot Legend ────────────────────────────────────────────────────────── */
 .slot-label-row {
   display: flex;
   justify-content: space-between;
@@ -80,7 +108,7 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--grey-400);
 }
 
@@ -91,36 +119,63 @@
   display: inline-block;
   margin-left: 0.35rem;
 }
-.legend-dot--free     { background: var(--turf-light); }
-.legend-dot--selected { background: var(--accent-hover); }
-.legend-dot--taken    { background: #ef4444; opacity: 0.7; }
+.legend-dot--free     { background: var(--turf-sage); }
+.legend-dot--selected { background: #FFBA00; }
+.legend-dot--taken    { background: #ef4444; opacity: 0.75; }
 
+/* ── Match Pass Ticket Preview ──────────────────────────────────────────── */
 .booking-form__footer {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.9rem;
   margin-top: 0.25rem;
 }
 
-.booking-summary {
-  margin: 0;
+.match-pass {
+  background: linear-gradient(135deg, #080b0a 0%, #0C3B2E 100%);
+  padding: 0.95rem 1.15rem;
+  border-radius: 15px;
+  animation: popIn 0.22s ease;
+}
+
+.match-pass__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.match-pass__label {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: #fef08a;
-  background: var(--accent-dim);
-  border: 1px solid rgba(234, 179, 8, 0.35);
-  border-radius: 10px;
-  padding: 0.72rem 1rem;
-  line-height: 1.45;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--grey-400);
+  margin-bottom: 0.15rem;
+}
+
+.match-pass__val {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.match-pass__val--gold {
+  color: #FFBA00;
 }
 
 .ai-note {
-  background: rgba(217, 155, 6, 0.14);
-  border: 1px solid rgba(234, 179, 8, 0.4);
+  background: rgba(255, 186, 0, 0.14);
+  border: 1px solid rgba(255, 186, 0, 0.45);
   border-radius: 12px;
-  padding: 0.8rem 1rem;
-  font-size: 0.88rem;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   color: #fde68a;
   line-height: 1.45;
   animation: popIn 0.2s ease;
+}
+
+@media (max-width: 600px) {
+  .court-cards { grid-template-columns: 1fr; }
+  .match-pass__row { grid-template-columns: repeat(2, 1fr); }
 }

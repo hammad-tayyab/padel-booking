@@ -1,13 +1,14 @@
 /**
  * src/App.jsx
- * Root component: sets up routing, global angled padel court surface,
- * click-spark feedback, and wraps everything in AuthProvider.
+ * Root component with React Bits-style SplashIntro startup animation,
+ * angled padel court background, ClickSpark, and AuthProvider.
  */
 
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import SplashIntro from "./components/animations/SplashIntro";
 import CourtBackground from "./components/CourtBackground";
 import ClickSpark from "./components/animations/ClickSpark";
 import Navbar from "./components/Navbar";
@@ -22,8 +23,9 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <SplashIntro />
         <CourtBackground />
-        <ClickSpark sparkColor="#eab308" sparkCount={8} sparkRadius={22}>
+        <ClickSpark sparkColor="#FFBA00" sparkCount={10} sparkRadius={26}>
           <div className="app-shell">
             <Navbar onToast={(msg, type) => setToast({ message: msg, type })} />
             <main>

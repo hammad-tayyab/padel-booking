@@ -1,4 +1,4 @@
-/* CourtBackground.css — Angled Padel Court Surface Only (#0C3B2E, #6D9773, #FFBA00) */
+/* CourtBackground.css — Angled Padel Court Surface + Stadium Floodlights */
 
 .court-bg {
   position: fixed;
@@ -6,7 +6,37 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(circle at 30% 40%, #0f4435 0%, #082920 65%, #051c15 100%);
+  background: radial-gradient(circle at 30% 40%, #0f4435 0%, #082920 65%, #04140f 100%);
+}
+
+/* Stadium floodlight beams */
+.floodlight {
+  position: absolute;
+  top: -20%;
+  width: 55vw;
+  height: 110vh;
+  pointer-events: none;
+  filter: blur(55px);
+  opacity: 0.22;
+  animation: floodSweep 14s ease-in-out infinite alternate;
+}
+
+.floodlight--left {
+  left: -12%;
+  background: radial-gradient(ellipse at top, rgba(255, 186, 0, 0.32), transparent 68%);
+  transform: rotate(-18deg);
+}
+
+.floodlight--right {
+  right: -12%;
+  background: radial-gradient(ellipse at top, rgba(109, 151, 115, 0.35), transparent 68%);
+  transform: rotate(18deg);
+  animation-delay: -7s;
+}
+
+@keyframes floodSweep {
+  0%   { opacity: 0.16; transform: rotate(-14deg) scale(1); }
+  100% { opacity: 0.28; transform: rotate(10deg) scale(1.08); }
 }
 
 .court-bg__stage {
@@ -37,15 +67,15 @@
   transform: rotateX(56deg) rotateZ(-24deg) scale(1.18);
   transform-style: preserve-3d;
   box-shadow:
-    0 40px 120px rgba(0, 0, 0, 0.78),
+    0 40px 120px rgba(0, 0, 0, 0.85),
     inset 0 0 80px rgba(0, 0, 0, 0.35);
-  border: 2px solid rgba(109, 151, 115, 0.22);
+  border: 2px solid rgba(109, 151, 115, 0.25);
 }
 
 .court-lines {
   width: 100%;
   height: 100%;
-  border: 2.5px solid rgba(246, 248, 246, 0.25);
+  border: 2.5px solid rgba(246, 248, 246, 0.26);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -62,24 +92,41 @@
 .court-half--bottom { padding-bottom: 16%; }
 
 .service-box {
-  border-top: 2px solid rgba(246, 248, 246, 0.2);
-  border-bottom: 2px solid rgba(246, 248, 246, 0.2);
+  border-top: 2px solid rgba(246, 248, 246, 0.22);
+  border-bottom: 2px solid rgba(246, 248, 246, 0.22);
 }
 
 .court-half--top .service-box:first-child,
 .court-half--bottom .service-box:first-child {
-  border-right: 2px solid rgba(246, 248, 246, 0.22);
+  border-right: 2px solid rgba(246, 248, 246, 0.24);
 }
 
-/* Burnt yellow net line on surface */
+/* Burnt yellow net line on surface + animated energy pulse */
 .court-net-line {
+  position: relative;
   height: 4px;
   width: 100%;
-  background: rgba(255, 186, 0, 0.42);
+  background: rgba(255, 186, 0, 0.38);
   box-shadow:
     0 8px 18px rgba(0, 0, 0, 0.55),
     0 0 14px rgba(255, 186, 0, 0.22);
+  overflow: hidden;
   z-index: 2;
+}
+
+.court-net-pulse {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #FFBA00, #fff4b8, #FFBA00, transparent);
+  animation: netPulse 5s ease-in-out infinite;
+}
+
+@keyframes netPulse {
+  0%   { left: -30%; }
+  100% { left: 130%; }
 }
 
 .court-bg__vignette {
@@ -87,8 +134,8 @@
   inset: 0;
   background: radial-gradient(
     ellipse at 50% 45%,
-    rgba(8, 41, 32, 0.18) 0%,
-    rgba(7, 31, 24, 0.65) 68%,
-    rgba(5, 22, 17, 0.92) 100%
+    rgba(8, 41, 32, 0.16) 0%,
+    rgba(6, 26, 20, 0.65) 68%,
+    rgba(4, 16, 12, 0.94) 100%
   );
 }

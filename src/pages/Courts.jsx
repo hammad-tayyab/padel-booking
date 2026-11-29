@@ -1,7 +1,6 @@
 /**
  * src/pages/Courts.jsx
- * Main booking page (protected) with StaggerReveal, TextScramble,
- * BlurText, FloatingBalls, SpotlightCard, and Magnetic CTA.
+ * Pro Stadium Command Center booking screen.
  */
 
 import { useState, useEffect, useCallback } from "react";
@@ -10,6 +9,7 @@ import FloatingBalls from "../components/animations/FloatingBalls";
 import TextScramble from "../components/animations/TextScramble";
 import BlurText from "../components/animations/BlurText";
 import SpotlightCard from "../components/animations/SpotlightCard";
+import GlowBorder from "../components/animations/GlowBorder";
 import StaggerReveal from "../components/animations/StaggerReveal";
 import Magnetic from "../components/animations/Magnetic";
 import SlotPicker from "../components/SlotPicker";
@@ -20,13 +20,12 @@ import "./Courts.css";
 function todayKarachi() {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Karachi",
-    year:  "numeric",
-    month: "2-digit",
-    day:   "2-digit",
+    year: "numeric", month: "2-digit", day: "2-digit",
   }).format(new Date());
 }
 
 const TODAY = todayKarachi();
+const COURT_TAGS = ["PANORAMIC GLASS", "FLOODLIT ARENA", "PRO MONDO TURF"];
 
 export default function Courts() {
   const [courts,       setCourts]       = useState([]);
@@ -76,15 +75,13 @@ export default function Courts() {
     setCourtId(String(cid));
     setDate(d);
     setSelectedSlot(startISO);
-    setAiNote(`AI SUGGESTED ${courtName} AT ${formatTime(startISO)}. REVIEW AND CLICK CONFIRM TO BOOK.`);
+    setAiNote(`AI SUGGESTED ${courtName} AT ${formatTime(startISO)}. REVIEW PASS & CONFIRM.`);
   }
 
   function formatTime(iso) {
     return new Intl.DateTimeFormat("en-PK", {
       timeZone: "Asia/Karachi",
-      hour:   "2-digit",
-      minute: "2-digit",
-      hour12: true,
+      hour: "2-digit", minute: "2-digit", hour12: true,
     }).format(new Date(iso));
   }
 
@@ -126,7 +123,7 @@ export default function Courts() {
 
   return (
     <div className="page-container">
-      <FloatingBalls count={5} />
+      <FloatingBalls count={6} />
 
       <header className="page-header">
         <span className="page-kicker">
@@ -151,10 +148,11 @@ export default function Courts() {
         )}
 
         <SpotlightCard className="booking-form" spotlightColor="rgba(255, 186, 0, 0.14)">
+          {/* Pro Stadium Court Cards */}
           <div className="form-group">
-            <label className="label">SELECT COURT</label>
-            <div className="court-pills" role="radiogroup" aria-label="Select court">
-              {courts.map((c) => {
+            <label className="label">01 · SELECT ARENA</label>
+            <div className="court-cards" role="radiogroup" aria-label="Select court">
+              {courts.map((c, idx) => {
                 const active = String(c.id) === courtId;
                 return (
                   <button
@@ -162,11 +160,15 @@ export default function Courts() {
                     type="button"
                     role="radio"
                     aria-checked={active}
-                    className={`court-pill ${active ? "court-pill--active" : ""}`}
+                    className={`court-card ${active ? "court-card--active" : ""}`}
                     onClick={() => { setCourtId(String(c.id)); setAiNote(""); }}
                   >
-                    <span className="court-pill__dot" />
-                    <span>{c.name}</span>
+                    <div className="court-card__top">
+                      <span className="court-card__num">0{idx + 1}</span>
+                      <span className="court-card__dot" />
+                    </div>
+                    <span className="court-card__name">{c.name}</span>
+                    <span className="court-card__tag">{COURT_TAGS[idx % COURT_TAGS.length]}</span>
                   </button>
                 );
               })}
@@ -174,7 +176,7 @@ export default function Courts() {
           </div>
 
           <div className="form-group">
-            <label className="label" htmlFor="date">DATE</label>
+            <label className="label" htmlFor="date">02 · SELECT MATCH DATE</label>
             <input
               id="date"
               type="date"
@@ -187,7 +189,7 @@ export default function Courts() {
 
           <div className="form-group">
             <div className="slot-label-row">
-              <label className="label">TIME SLOT (1 HOUR)</label>
+              <label className="label">03 · PICK 1-HOUR SLOT</label>
               <span className="slot-legend">
                 <span className="legend-dot legend-dot--free" /> FREE
                 <span className="legend-dot legend-dot--selected" /> SELECTED
@@ -203,20 +205,42 @@ export default function Courts() {
             />
           </div>
 
+          {/* Match Pass Ticket Preview + Confirm CTA */}
           <div className="booking-form__footer">
             {selectedSlot && selectedCourt && (
-              <p className="booking-summary">
-                <strong>{selectedCourt.name}</strong> · <span>{date}</span> ·{" "}
-                <strong>{formatTime(selectedSlot)}</strong> (1 HR)
-              </p>
+              <GlowBorder color="#FFBA00">
+                <div className="match-pass">
+                  <div className="match-pass__row">
+                    <div>
+                      <span className="match-pass__label">ARENA</span>
+                      <strong className="match-pass__val">{selectedCourt.name}</strong>
+                    </div>
+                    <div>
+                      <span className="match-pass__label">DATE</span>
+                      <strong className="match-pass__val">{date}</strong>
+                    </div>
+                    <div>
+                      <span className="match-pass__label">TIME (PKT)</span>
+                      <strong className="match-pass__val match-pass__val--gold">
+                        {formatTime(selectedSlot)}
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="match-pass__label">DURATION</span>
+                      <strong className="match-pass__val">60 MIN</strong>
+                    </div>
+                  </div>
+                </div>
+              </GlowBorder>
             )}
-            <Magnetic strength={0.18} className="magnetic-full">
+
+            <Magnetic strength={0.15} className="magnetic-full">
               <button
                 className="btn btn--primary btn--full"
                 disabled={!selectedSlot || submitting}
                 onClick={handleConfirm}
               >
-                {submitting ? "CONFIRMING…" : "CONFIRM BOOKING"}
+                {submitting ? "LOCKING SLOT…" : "CONFIRM MATCH BOOKING →"}
               </button>
             </Magnetic>
           </div>

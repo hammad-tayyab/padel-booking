@@ -1,7 +1,7 @@
 /**
  * src/pages/MyBookings.jsx
- * Protected page listing the user's bookings (upcoming + past)
- * with TextScramble, BlurText, FloatingBalls, and StaggerReveal.
+ * Protected page listing the user's bookings with Player Stats bar (CountUp),
+ * StaggerReveal Match Tickets, Edit modal, and Cancel confirmation.
  */
 
 import { useState, useEffect, useCallback } from "react";
@@ -10,6 +10,7 @@ import { getMyBookings, getCourts, getTakenSlots, updateBooking, cancelBooking }
 import FloatingBalls from "../components/animations/FloatingBalls";
 import TextScramble from "../components/animations/TextScramble";
 import BlurText from "../components/animations/BlurText";
+import CountUp from "../components/animations/CountUp";
 import StaggerReveal from "../components/animations/StaggerReveal";
 import BookingCard from "../components/BookingCard";
 import SlotPicker from "../components/SlotPicker";
@@ -149,6 +150,28 @@ export default function MyBookings() {
           <BlurText text="MY BOOKINGS" delay={65} />
         </h2>
       </header>
+
+      {/* Player Stats Bar */}
+      <div className="stats-bar">
+        <div className="stat-box">
+          <span className="stat-box__label">TOTAL MATCHES</span>
+          <strong className="stat-box__val">
+            <CountUp to={bookings.length} duration={700} />
+          </strong>
+        </div>
+        <div className="stat-box stat-box--gold">
+          <span className="stat-box__label">UPCOMING</span>
+          <strong className="stat-box__val">
+            <CountUp to={upcoming.length} duration={700} />
+          </strong>
+        </div>
+        <div className="stat-box">
+          <span className="stat-box__label">HOURS PLAYED</span>
+          <strong className="stat-box__val">
+            <CountUp to={past.length} duration={700} suffix="H" />
+          </strong>
+        </div>
+      </div>
 
       <section className="bookings-section">
         <h3 className="section-title">UPCOMING ({upcoming.length})</h3>
