@@ -1,16 +1,11 @@
 /**
  * src/components/BookingCard.jsx
- * Shows a single booking with Edit and Cancel buttons.
- *
- * Props:
- *   booking  object   — from getMyBookings() (includes courts.name)
- *   onEdit   () => void
- *   onCancel () => void
+ * Shows a single booking inside a SpotlightCard with Edit and Cancel buttons.
  */
 
+import SpotlightCard from "./animations/SpotlightCard";
 import "./BookingCard.css";
 
-/** Format an ISO timestamp for display in Asia/Karachi. */
 function fmt(iso, opts) {
   return new Intl.DateTimeFormat("en-PK", {
     timeZone: "Asia/Karachi",
@@ -30,16 +25,19 @@ export default function BookingCard({ booking, onEdit, onCancel }) {
   const courtName = booking.courts?.name ?? `Court ${booking.court_id}`;
 
   return (
-    <div className={`booking-card ${isPast ? "booking-card--past" : "booking-card--upcoming"}`}>
+    <SpotlightCard
+      className={`booking-card ${isPast ? "booking-card--past" : "booking-card--upcoming"}`}
+      spotlightColor={isPast ? "rgba(156, 168, 162, 0.08)" : "rgba(234, 179, 8, 0.14)"}
+    >
       <div className="booking-card__header">
         <span className="booking-card__court">{courtName}</span>
         <span className={`booking-card__badge ${isPast ? "badge--past" : "badge--upcoming"}`}>
-          {isPast ? "Past" : "Upcoming"}
+          {isPast ? "Completed" : "Upcoming"}
         </span>
       </div>
 
       <p className="booking-card__time">
-        🕐 {formatSlot(booking.start_time, booking.end_time)}
+        {formatSlot(booking.start_time, booking.end_time)}
       </p>
 
       {!isPast && (
@@ -48,6 +46,6 @@ export default function BookingCard({ booking, onEdit, onCancel }) {
           <button className="btn btn--danger btn--sm" onClick={onCancel}>Cancel</button>
         </div>
       )}
-    </div>
+    </SpotlightCard>
   );
 }

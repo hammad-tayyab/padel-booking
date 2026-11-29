@@ -1,18 +1,22 @@
 /**
  * src/pages/MyBookings.jsx
- * Protected page listing the user's bookings (upcoming + past).
- * Supports Edit (re-opens booking form in a modal) and Cancel.
+ * Protected page listing the user's bookings (upcoming + past)
+ * with TextScramble, BlurText, FloatingBalls, and StaggerReveal.
  */
 
 import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { getMyBookings, getCourts, getTakenSlots, updateBooking, cancelBooking } from "../api";
+import FloatingBalls from "../components/animations/FloatingBalls";
+import TextScramble from "../components/animations/TextScramble";
+import BlurText from "../components/animations/BlurText";
+import StaggerReveal from "../components/animations/StaggerReveal";
 import BookingCard from "../components/BookingCard";
 import SlotPicker from "../components/SlotPicker";
 import ConfirmDialog from "../components/ConfirmDialog";
 import Toast from "../components/Toast";
 import "./MyBookings.css";
 
-/** Today YYYY-MM-DD in Karachi */
 function todayKarachi() {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Karachi",
@@ -27,9 +31,8 @@ export default function MyBookings() {
   const [courts,    setCourts]    = useState([]);
   const [loading,   setLoading]   = useState(true);
   const [toast,     setToast]     = useState({ message: "", type: "success" });
-  const [confirmId, setConfirmId] = useState(null); // id to cancel
+  const [confirmId, setConfirmId] = useState(null);
 
-  // ── Edit modal state ───────────────────────────────────────────────────────
   const [editId,       setEditId]       = useState(null);
   const [editCourtId,  setEditCourtId]  = useState("");
   const [editDate,     setEditDate]     = useState(TODAY);
@@ -42,7 +45,6 @@ export default function MyBookings() {
     setToast({ message, type });
   }
 
-  // ── Load data ──────────────────────────────────────────────────────────────
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
@@ -58,14 +60,12 @@ export default function MyBookings() {
 
   useEffect(() => { loadAll(); }, [loadAll]);
 
-  // ── Taken slots for edit modal ─────────────────────────────────────────────
   useEffect(() => {
     if (!editId || !editCourtId || !editDate) return;
     setLoadingSlots(true);
     setEditSelected(null);
     getTakenSlots(Number(editCourtId), editDate)
       .then((taken) => {
-        // Exclude the current booking's slot from "taken" so the user can re-pick it
         const currentBooking = bookings.find((b) => b.id === editId);
         const filtered = taken.filter(
           (t) => currentBooking
@@ -78,7 +78,6 @@ export default function MyBookings() {
       .finally(() => setLoadingSlots(false));
   }, [editId, editCourtId, editDate, bookings]);
 
-  // ── Open edit modal ────────────────────────────────────────────────────────
   function openEdit(booking) {
     const karachiDate = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Karachi",
@@ -97,7 +96,6 @@ export default function MyBookings() {
     setEditTaken([]);
   }
 
-  // ── Save edit ──────────────────────────────────────────────────────────────
   async function handleSaveEdit() {
     if (!editSelected) return;
     setSaving(true);
@@ -105,7 +103,7 @@ export default function MyBookings() {
       const startTime = editSelected;
       const endTime   = new Date(new Date(editSelected).getTime() + 60 * 60 * 1000).toISOString();
       await updateBooking(editId, { courtId: Number(editCourtId), startTime, endTime });
-      showToast("Booking updated! ✅", "success");
+      showToast("BOOKING UPDATED!", "success");
       closeEdit();
       await loadAll();
     } catch (err) {
@@ -115,12 +113,11 @@ export default function MyBookings() {
     }
   }
 
-  // ── Cancel booking ─────────────────────────────────────────────────────────
   async function handleCancel() {
     if (!confirmId) return;
     try {
       await cancelBooking(confirmId);
-      showToast("Booking cancelled.", "success");
+      showToast("BOOKING CANCELLED.", "success");
       setConfirmId(null);
       await loadAll();
     } catch (err) {
@@ -129,7 +126,6 @@ export default function MyBookings() {
     }
   }
 
-  // ── Render ─────────────────────────────────────────────────────────────────
   const upcoming = bookings.filter((b) => new Date(b.end_time) >= new Date());
   const past     = bookings.filter((b) => new Date(b.end_time) <  new Date());
 
@@ -143,15 +139,25 @@ export default function MyBookings() {
 
   return (
     <div className="page-container">
-      <h2 className="page-title">My Bookings</h2>
+      <FloatingBalls count={5} />
 
-      {/* Upcoming */}
+      <header className="page-header">
+        <span className="page-kicker">
+          <TextScramble text="PLAYER SCHEDULE · PKT (UTC+5)" speed={20} />
+        </span>
+        <h2 className="page-title">
+          <BlurText text="MY BOOKINGS" delay={65} />
+        </h2>
+      </header>
+
       <section className="bookings-section">
-        <h3 className="section-title">Upcoming</h3>
+        <h3 className="section-title">UPCOMING ({upcoming.length})</h3>
         {upcoming.length === 0 ? (
-          <p className="empty-state">No upcoming bookings. <a href="/">Book a court →</a></p>
+          <p className="empty-state">
+            NO UPCOMING MATCHES SCHEDULED. <Link to="/">BOOK A COURT →</Link>
+          </p>
         ) : (
-          <div className="bookings-list">
+          <StaggerReveal stagger={75} className="bookings-list">
             {upcoming.map((b) => (
               <BookingCard
                 key={b.id}
@@ -160,33 +166,31 @@ export default function MyBookings() {
                 onCancel={() => setConfirmId(b.id)}
               />
             ))}
-          </div>
+          </StaggerReveal>
         )}
       </section>
 
-      {/* Past */}
       {past.length > 0 && (
         <section className="bookings-section">
-          <h3 className="section-title">Past</h3>
-          <div className="bookings-list">
+          <h3 className="section-title">PAST ({past.length})</h3>
+          <StaggerReveal stagger={60} baseDelay={150} className="bookings-list">
             {past.map((b) => (
               <BookingCard key={b.id} booking={b} />
             ))}
-          </div>
+          </StaggerReveal>
         </section>
       )}
 
-      {/* Edit modal */}
       {editId && (
         <div className="modal-overlay" role="dialog" aria-modal="true" aria-label="Edit booking">
           <div className="modal-box">
             <div className="modal-header">
-              <h3 className="modal-title">Edit Booking</h3>
+              <h3 className="modal-title">EDIT BOOKING</h3>
               <button className="modal-close" onClick={closeEdit} aria-label="Close">×</button>
             </div>
 
             <div className="form-group">
-              <label className="label" htmlFor="edit-court">Court</label>
+              <label className="label" htmlFor="edit-court">COURT</label>
               <select
                 id="edit-court"
                 className="input"
@@ -200,7 +204,7 @@ export default function MyBookings() {
             </div>
 
             <div className="form-group">
-              <label className="label" htmlFor="edit-date">Date</label>
+              <label className="label" htmlFor="edit-date">DATE</label>
               <input
                 id="edit-date"
                 type="date"
@@ -212,7 +216,7 @@ export default function MyBookings() {
             </div>
 
             <div className="form-group">
-              <label className="label">Time Slot</label>
+              <label className="label">TIME SLOT</label>
               <SlotPicker
                 date={editDate}
                 takenSlots={editTaken}
@@ -224,25 +228,24 @@ export default function MyBookings() {
 
             <div className="modal-actions">
               <button className="btn btn--ghost" onClick={closeEdit} disabled={saving}>
-                Cancel
+                CANCEL
               </button>
               <button
                 className="btn btn--primary"
                 onClick={handleSaveEdit}
                 disabled={!editSelected || saving}
               >
-                {saving ? "Saving…" : "Save Changes"}
+                {saving ? "SAVING…" : "SAVE CHANGES"}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Cancel confirm dialog */}
       <ConfirmDialog
         isOpen={!!confirmId}
-        title="Cancel Booking"
-        message="Are you sure you want to cancel this booking? This action cannot be undone."
+        title="CANCEL BOOKING"
+        message="ARE YOU SURE YOU WANT TO CANCEL THIS BOOKING? THIS ACTION CANNOT BE UNDONE."
         onConfirm={handleCancel}
         onCancel={() => setConfirmId(null)}
       />

@@ -1,85 +1,266 @@
-/* Auth.css */
+/* Auth.css — Split SaaS Login Layout: Dark Green Box, Black & Gold Accents, All Caps */
 
-.auth-page {
+.auth-shell {
+  position: relative;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(160deg, #f0fdf4 0%, #fff 60%);
-  padding: 1rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem clamp(1.25rem, 5vw, 4.5rem) 1.5rem;
+  text-transform: uppercase;
 }
 
-.auth-card {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.1);
-  padding: 2.5rem 2rem;
-  width: 100%;
-  max-width: 420px;
-}
-
-.auth-brand {
-  text-align: center;
-  margin-bottom: 1.75rem;
-}
-.auth-logo { font-size: 2.5rem; }
-.auth-title {
-  margin: 0.5rem 0 0.1rem;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--accent);
-}
-.auth-subtitle {
-  margin: 0;
-  font-size: 0.82rem;
-  color: #9ca3af;
-}
-
-.auth-tabs {
-  display: flex;
-  background: #f3f4f6;
-  border-radius: 10px;
-  padding: 3px;
-  margin-bottom: 1.5rem;
-  gap: 3px;
-}
-.auth-tab {
-  flex: 1;
-  padding: 0.5rem;
-  border: none;
-  background: none;
-  border-radius: 8px;
-  font-size: 0.9rem;
+.auth-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
-  color: #6b7280;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.auth-tab--active {
-  background: #fff;
-  color: var(--accent);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  letter-spacing: 0.16em;
+  color: #FFBA00;
+  margin-bottom: 0.85rem;
 }
 
-.auth-form {
+/* ── Top-left brand ─────────────────────────────────────────────────────── */
+.auth-topbar {
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.auth-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-ring {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 5px solid #FFBA00;
+  box-shadow: 0 0 18px rgba(255, 186, 0, 0.5);
+  display: inline-block;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+}
+
+/* ── Split Grid ─────────────────────────────────────────────────────────── */
+.auth-grid {
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  width: 100%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 0;
+}
+
+/* ── Left Hero Copy ─────────────────────────────────────────────────────── */
+.auth-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  margin: 0 0 0.85rem;
+  max-width: 14ch;
+  letter-spacing: 0.02em;
+}
+
+.auth-hero__sub {
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: #a8b8b0;
+  margin: 0;
+  max-width: 38ch;
+}
+
+/* ── Right Dark Green Login Box with Black & Gold Accents ───────────────── */
+.auth-card-light {
+  background: linear-gradient(155deg, #0C3B2E 0%, #082920 100%);
+  border: 1.5px solid rgba(255, 186, 0, 0.45);
+  border-radius: 16px;
+  padding: 2.35rem 2.15rem;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.78),
+    0 0 32px rgba(255, 186, 0, 0.08),
+    inset 0 1px 0 rgba(255, 186, 0, 0.2);
+  animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-form-light {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
-.auth-switch {
-  margin: 1.25rem 0 0;
-  text-align: center;
-  font-size: 0.88rem;
-  color: #6b7280;
+.light-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
-.link-btn {
+
+.light-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #FFBA00;
+}
+
+.light-input {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1.5px solid #1f2924;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: #f6f8f6;
+  background: #080b0a;
+  text-transform: none;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.light-input::placeholder {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #6b7872;
+}
+
+.light-input:focus {
+  border-color: #FFBA00;
+  background: #050706;
+  box-shadow: 0 0 0 3px rgba(255, 186, 0, 0.22);
+}
+
+.light-input--error {
+  border-color: #ef4444;
+}
+
+.light-error {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fca5a5;
+}
+
+/* ── Card Footer Row ────────────────────────────────────────────────────── */
+.auth-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.65rem;
+}
+
+.auth-switch-light {
+  margin: 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: #a8b8b0;
+}
+
+.light-link-btn {
   background: none;
   border: none;
-  color: var(--accent);
-  font-weight: 600;
-  cursor: pointer;
-  font-size: inherit;
   padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #FFBA00;
+  cursor: pointer;
 }
-.link-btn:hover { text-decoration: underline; }
+.light-link-btn:hover {
+  color: #ffd04d;
+  text-decoration: underline;
+}
+
+.btn-auth-submit {
+  padding: 0.75rem 1.85rem;
+  border-radius: 8px;
+  border: 1.5px solid #FFBA00;
+  background: #080b0a;
+  color: #FFBA00;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-auth-submit:hover:not(:disabled) {
+  background: #FFBA00;
+  color: #080b0a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 186, 0, 0.38);
+}
+
+.btn-auth-submit:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-auth-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Bottom copyright ───────────────────────────────────────────────────── */
+.auth-footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: rgba(226, 232, 228, 0.55);
+}
+
+/* ── Mobile Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .auth-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 440px;
+    padding: 1.5rem 0;
+  }
+
+  .auth-hero__title {
+    font-size: 2rem;
+    max-width: 100%;
+  }
+
+  .auth-card-light {
+    padding: 1.85rem 1.5rem;
+  }
+
+  .auth-card-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .btn-auth-submit {
+    width: 100%;
+    padding: 0.85rem;
+  }
+
+  .auth-switch-light {
+    text-align: center;
+  }
+}

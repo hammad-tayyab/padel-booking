@@ -7,32 +7,36 @@
   z-index: 9999;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.25rem;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-  font-size: 0.95rem;
-  font-weight: 500;
-  max-width: 360px;
-  animation: slideUp 0.25s ease;
+  gap: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  font-size: 0.92rem;
+  font-weight: 600;
+  max-width: 370px;
+  animation: slideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .toast--success {
-  background: #22c55e;
-  color: #fff;
+  background: rgba(27, 58, 43, 0.95);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  color: #fef08a;
 }
+
 .toast--error {
-  background: #ef4444;
-  color: #fff;
+  background: rgba(127, 29, 29, 0.95);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fee2e2;
 }
 
 .toast__icon {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   flex-shrink: 0;
 }
 .toast__text {
@@ -42,7 +46,7 @@
 .toast__close {
   background: none;
   border: none;
-  color: rgba(255,255,255,0.8);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 1.3rem;
   cursor: pointer;
   padding: 0 0 0 0.25rem;

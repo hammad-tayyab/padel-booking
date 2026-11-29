@@ -1,0 +1,54 @@
+/* GlowBorder.css — rotating conic gold glow around card edges */
+
+.glow-border-wrap {
+  position: relative;
+  border-radius: 18px;
+  padding: 2px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glow-border-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    var(--glow-color) 10%,
+    transparent 20%,
+    transparent 50%,
+    var(--glow-color) 60%,
+    transparent 70%,
+    transparent 100%
+  );
+  animation: glowSpin 4.5s linear infinite;
+  z-index: -1;
+}
+
+.glow-border-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 180deg,
+    transparent 0%,
+    var(--glow-color) 8%,
+    transparent 18%,
+    transparent 100%
+  );
+  opacity: 0.5;
+  animation: glowSpin 4.5s linear infinite reverse;
+  z-index: -1;
+}
+
+@keyframes glowSpin {
+  to { transform: rotate(360deg); }
+}
+
+.glow-border-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 16px;
+  overflow: hidden;
+}

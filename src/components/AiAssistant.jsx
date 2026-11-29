@@ -1,16 +1,12 @@
 /**
  * src/components/AiAssistant.jsx
- * Natural-language booking assistant.
+ * Natural-language booking assistant wrapped in a SpotlightCard.
  * Calls aiBook() edge function; pre-fills the form but NEVER auto-books.
- *
- * Props:
- *   courts      Array<{ id, name }>
- *   onSuggest   ({ courtId, date, startISO, endISO, courtName }) => void
- *   onError     (message: string) => void
  */
 
 import { useState } from "react";
 import { aiBook } from "../api";
+import SpotlightCard from "./animations/SpotlightCard";
 import "./AiAssistant.css";
 
 export default function AiAssistant({ courts, onSuggest, onError }) {
@@ -30,14 +26,13 @@ export default function AiAssistant({ courts, onSuggest, onError }) {
     try {
       const suggestion = await aiBook(text);
 
-      // Convert start_time ISO → YYYY-MM-DD in Karachi timezone for the date picker
       const startDate = new Date(suggestion.start_time);
       const karachiDate = new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Karachi",
         year:  "numeric",
         month: "2-digit",
         day:   "2-digit",
-      }).format(startDate); // gives YYYY-MM-DD
+      }).format(startDate);
 
       onSuggest({
         courtId:   suggestion.court_id,
@@ -55,13 +50,13 @@ export default function AiAssistant({ courts, onSuggest, onError }) {
   }
 
   return (
-    <div className="ai-assistant">
+    <SpotlightCard className="ai-assistant" spotlightColor="rgba(234, 179, 8, 0.18)">
       <div className="ai-assistant__header">
-        <span className="ai-assistant__icon">🤖</span>
+        <span className="ai-assistant__icon">⚡</span>
         <div>
-          <h3 className="ai-assistant__title">AI Assistant</h3>
+          <h3 className="ai-assistant__title">AI Court Concierge</h3>
           <p className="ai-assistant__subtitle">
-            Describe when you want to play — the AI will suggest a slot for you to review and confirm.
+            Describe your ideal match time — we’ll pre-fill the court and slot for you to confirm.
           </p>
         </div>
       </div>
@@ -89,6 +84,6 @@ export default function AiAssistant({ courts, onSuggest, onError }) {
       {prompt.length > 250 && (
         <p className="ai-assistant__count">{300 - prompt.length} chars remaining</p>
       )}
-    </div>
+    </SpotlightCard>
   );
 }

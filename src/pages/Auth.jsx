@@ -1,13 +1,23 @@
 /**
  * src/pages/Auth.jsx
- * Login / Sign-up page (toggled).
- * Redirects to "/" when already logged in.
+ * Split asymmetric login/signup screen with:
+ * - Antigravity particle field + FloatingBalls
+ * - TextScramble kicker + BlurText hero title
+ * - TiltCard + GlowBorder around the dark green login box
+ * - Magnetic submit button
  */
 
 import { useState } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { signIn, signUp } from "../api";
 import { useAuth } from "../context/AuthContext";
+import Antigravity from "../components/animations/Antigravity";
+import FloatingBalls from "../components/animations/FloatingBalls";
+import BlurText from "../components/animations/BlurText";
+import TextScramble from "../components/animations/TextScramble";
+import TiltCard from "../components/animations/TiltCard";
+import GlowBorder from "../components/animations/GlowBorder";
+import Magnetic from "../components/animations/Magnetic";
 import Toast from "../components/Toast";
 import "./Auth.css";
 
@@ -15,18 +25,16 @@ export default function Auth() {
   const { session, loading } = useAuth();
   const navigate             = useNavigate();
 
-  const [mode,     setMode]     = useState("login");   // "login" | "signup"
-  const [fullName, setFullName] = useState("");
-  const [email,    setEmail]    = useState("");
-  const [password, setPassword] = useState("");
-  const [errors,   setErrors]   = useState({});
+  const [mode,       setMode]       = useState("login");
+  const [fullName,   setFullName]   = useState("");
+  const [email,      setEmail]      = useState("");
+  const [password,   setPassword]   = useState("");
+  const [errors,     setErrors]     = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [toast,    setToast]    = useState({ message: "", type: "success" });
+  const [toast,      setToast]      = useState({ message: "", type: "success" });
 
-  // If already logged in, redirect away
   if (!loading && session) return <Navigate to="/" replace />;
 
-  // ── Validation ─────────────────────────────────────────────────────────────
   function validate() {
     const e = {};
     if (mode === "signup" && !fullName.trim()) e.fullName = "Full name is required.";
@@ -62,111 +70,128 @@ export default function Auth() {
   }
 
   function switchMode() {
-    setMode((m) => m === "login" ? "signup" : "login");
+    setMode((m) => (m === "login" ? "signup" : "login"));
     setErrors({});
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-        {/* Brand */}
-        <div className="auth-brand">
-          <span className="auth-logo">🎾</span>
-          <h1 className="auth-title">GIKI Padel</h1>
-          <p className="auth-subtitle">Microsoft Club · Code2Launch</p>
+    <div className="auth-shell">
+      <Antigravity
+        count={120}
+        magnetRadius={170}
+        ringRadius={95}
+        particleSize={2.4}
+        color="#FFBA00"
+        secondaryColor="#6D9773"
+      />
+      <FloatingBalls count={7} />
+
+      <header className="auth-topbar">
+        <div className="auth-brand-mark">
+          <span className="brand-ring" aria-hidden="true" />
+          <span className="brand-name">GIKI PADEL</span>
         </div>
+      </header>
 
-        {/* Tab toggle */}
-        <div className="auth-tabs" role="tablist">
-          <button
-            role="tab"
-            aria-selected={mode === "login"}
-            className={`auth-tab ${mode === "login" ? "auth-tab--active" : ""}`}
-            onClick={() => setMode("login")}
-            type="button"
-          >
-            Log In
-          </button>
-          <button
-            role="tab"
-            aria-selected={mode === "signup"}
-            className={`auth-tab ${mode === "signup" ? "auth-tab--active" : ""}`}
-            onClick={() => setMode("signup")}
-            type="button"
-          >
-            Sign Up
-          </button>
-        </div>
-
-        {/* Form */}
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          {mode === "signup" && (
-            <div className="form-group">
-              <label htmlFor="fullName" className="label">Full Name</label>
-              <input
-                id="fullName"
-                type="text"
-                className={`input ${errors.fullName ? "input--error" : ""}`}
-                placeholder="Ali Hassan"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                autoComplete="name"
-                disabled={submitting}
-              />
-              {errors.fullName && <span className="field-error">{errors.fullName}</span>}
-            </div>
-          )}
-
-          <div className="form-group">
-            <label htmlFor="email" className="label">Email</label>
-            <input
-              id="email"
-              type="email"
-              className={`input ${errors.email ? "input--error" : ""}`}
-              placeholder="you@giki.edu.pk"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete={mode === "login" ? "email" : "email"}
-              disabled={submitting}
-            />
-            {errors.email && <span className="field-error">{errors.email}</span>}
+      <div className="auth-grid">
+        <section className="auth-hero">
+          <div className="auth-kicker">
+            <TextScramble text="MICROSOFT CLUB · CODE2LAUNCH" speed={25} />
           </div>
-
-          <div className="form-group">
-            <label htmlFor="password" className="label">Password</label>
-            <input
-              id="password"
-              type="password"
-              className={`input ${errors.password ? "input--error" : ""}`}
-              placeholder={mode === "signup" ? "At least 6 characters" : "••••••••"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              disabled={submitting}
+          <h1 className="auth-hero__title">
+            <BlurText
+              key={mode}
+              text={mode === "login" ? "LOGIN INTO YOUR ACCOUNT" : "CREATE YOUR PLAYER ACCOUNT"}
+              delay={60}
             />
-            {errors.password && <span className="field-error">{errors.password}</span>}
-          </div>
+          </h1>
+          <p className="auth-hero__sub">
+            {mode === "login"
+              ? "LET US GET YOU ON THE COURT!"
+              : "JOIN GIKI PADEL AND RESERVE YOUR 1-HOUR COURT SLOT."}
+          </p>
+        </section>
 
-          <button
-            type="submit"
-            className="btn btn--primary btn--full"
-            disabled={submitting}
-          >
-            {submitting
-              ? (mode === "signup" ? "Creating account…" : "Logging in…")
-              : (mode === "signup" ? "Create Account" : "Log In")}
-          </button>
-        </form>
+        <TiltCard maxTilt={5} glareOpacity={0.08} scale={1.01}>
+          <GlowBorder color="#FFBA00">
+            <section className="auth-card-light" aria-label="Authentication form">
+              <form className="auth-form-light" onSubmit={handleSubmit} noValidate>
+                {mode === "signup" && (
+                  <div className="light-field">
+                    <label htmlFor="fullName" className="light-label">FULL NAME</label>
+                    <input
+                      id="fullName"
+                      type="text"
+                      className={`light-input ${errors.fullName ? "light-input--error" : ""}`}
+                      placeholder="HAMMAD TAYYAB"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      autoComplete="name"
+                      disabled={submitting}
+                    />
+                    {errors.fullName && <span className="light-error">{errors.fullName}</span>}
+                  </div>
+                )}
 
-        {/* Switch mode */}
-        <p className="auth-switch">
-          {mode === "login" ? "Don't have an account?" : "Already have an account?"}
-          {" "}
-          <button type="button" className="link-btn" onClick={switchMode}>
-            {mode === "login" ? "Sign Up" : "Log In"}
-          </button>
-        </p>
+                <div className="light-field">
+                  <label htmlFor="email" className="light-label">EMAIL</label>
+                  <input
+                    id="email"
+                    type="email"
+                    className={`light-input ${errors.email ? "light-input--error" : ""}`}
+                    placeholder="NAME@GIKI.EDU.PK"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                    disabled={submitting}
+                  />
+                  {errors.email && <span className="light-error">{errors.email}</span>}
+                </div>
+
+                <div className="light-field">
+                  <label htmlFor="password" className="light-label">PASSWORD</label>
+                  <input
+                    id="password"
+                    type="password"
+                    className={`light-input ${errors.password ? "light-input--error" : ""}`}
+                    placeholder={mode === "signup" ? "AT LEAST 6 CHARACTERS" : "YOUR PASSWORD"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete={mode === "login" ? "current-password" : "new-password"}
+                    disabled={submitting}
+                  />
+                  {errors.password && <span className="light-error">{errors.password}</span>}
+                </div>
+
+                <div className="auth-card-footer">
+                  <p className="auth-switch-light">
+                    {mode === "login" ? "DON'T HAVE AN ACCOUNT?" : "ALREADY HAVE AN ACCOUNT?"}{" "}
+                    <button type="button" className="light-link-btn" onClick={switchMode}>
+                      {mode === "login" ? "SIGN UP" : "LOGIN"}
+                    </button>
+                  </p>
+
+                  <Magnetic strength={0.25}>
+                    <button
+                      type="submit"
+                      className="btn-auth-submit"
+                      disabled={submitting}
+                    >
+                      {submitting
+                        ? (mode === "signup" ? "CREATING…" : "LOGGING IN…")
+                        : (mode === "signup" ? "SIGN UP" : "LOGIN")}
+                    </button>
+                  </Magnetic>
+                </div>
+              </form>
+            </section>
+          </GlowBorder>
+        </TiltCard>
       </div>
+
+      <footer className="auth-footer">
+        © 2026 GIKI PADEL · MICROSOFT CLUB CODE2LAUNCH
+      </footer>
 
       <Toast
         message={toast.message}
